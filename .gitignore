@@ -1,1 +1,7 @@
 *.log.json
+known_keys.json
+cookie
+hostname.lua
+pw_tokens.yaml
+zz-saved-config*
+zz-saved-state*
