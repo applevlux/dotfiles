@@ -30,9 +30,8 @@ right = [
 monitor = "DP-2"
 show = true
 left = []
-center = []
+center = ["hyprland-workspaces"]
 right = [
-    "hyprland-workspaces",
     "keyboard-input",
     "clock",
     "volume",
@@ -42,6 +41,7 @@ right = [
 [styling.palette]
 bg = "#000000"
 surface = "#000000"
+elevated = "#131313"
 fg-muted = "#77767b"
 primary = "#ffffff"
 red = "#deddda"
@@ -63,15 +63,21 @@ numbering = "relative"
 app-icons-show = true
 
 [modules.keyboard-input]
+format = "{{alias}}"
 icon-show = false
+label-max-length = 3
 
 [modules.keyboard-input.layout-alias-map]
-"English (US)" = "EN"
-Estonian = "EE"
-Russian = "RU"
+"English (US)" = "en"
+Estonian = "ee"
+Russian = "ru"
 
 [modules.notifications]
 popup-position = "bottom-right"
 
 [osd]
 position = "right"
+monitor = "DP-3"
+
+[wallpaper]
+engine-enabled = false

@@ -13,11 +13,8 @@ hl.config({
 -- Example:
 --  match = { class = "foo" }, immediate = true
 
-hl.window_rule({
-  match = { class = "cs2" }, immediate = true,
-  match = { class = "osu!.exe" }, immediate = true,
-  match = { class = "osu!lazer" }, immediate = true,
-  match = { class = "steam" }, immediate = true,
-  match = { class = "tf2" }, immediate = true,
-  match = { class = "GameThread" }, immediate = true
-})
+hl.window_rule({ match = { class = [[osu!]] },                immediate = true})
+hl.window_rule({ match = { class = [[steam]] },               immediate = true})
+hl.window_rule({ match = { class = [[gamescope]] },           immediate = true})
+hl.window_rule({ match = { class = [[^steam_app_\d+$]] },     immediate = true})
+hl.window_rule({ match = { class = [[org.vinegarhq.Sober]] }, immediate = true})

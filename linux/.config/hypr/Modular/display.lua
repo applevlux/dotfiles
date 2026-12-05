@@ -7,7 +7,7 @@
 
 
 hl.monitor({ -- alphadesk main monitor
-    output = "DP-3",
+    output = "DP-1",
     mode = "highrr",
     position = "0x0",
     scale = 1,

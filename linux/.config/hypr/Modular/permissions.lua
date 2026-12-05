@@ -19,6 +19,8 @@ hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencop
 hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 hl.permission("/usr/(bin|local/bin)/obs-studio", "screencopy", "allow")
 hl.permission("/usr/(bin|local/bin)/hyprpicker", "screencopy", "allow")
+hl.permission("/usr/(bin|local/bin)/wayvr", "screencopy", "allow")
+hl.permission("/usr/bin/sunshine", "screencopy", "allow")
 
 
 -- Cheatsheet

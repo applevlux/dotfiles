@@ -1,0 +1,1 @@
+{"source":"builtin","applications":[{"app_key":"galister.wlxoverlay-s","launch_type":"binary","binary_path_linux":"/home/maks/Downloads/WlxOverlay-S-v25.4.2-x86_64.AppImage","is_dashboard_overlay":true,"strings":{"en_us":{"name":"WlxOverlay-S","description":"A lightweight Wayland desktop overlay for OpenVR/OpenXR"}}}]}

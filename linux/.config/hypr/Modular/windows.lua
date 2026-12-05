@@ -2,6 +2,8 @@
 --- Windows ---
 ---------------
 
+-- General **Beauty** settings
+
 hl.config({
     general = {
         gaps_in  = 5,
@@ -47,8 +49,37 @@ hl.config({
     },
 })
 
-local suppressMaximizeRule = hl.window_rule({
-    -- Ignore maximize requests from all apps. You'll probably like this.
+-- Scrolling layouts for workspace 5 main monitor and workspace 1 of secondary monitor
+
+hl.workspace_rule({ workspace = "5", layout = "scrolling", layout_opts = { direction = "right" } })
+hl.workspace_rule({ workspace = "6", layout = "scrolling", layout_opts = { direction = "up"} })
+
+-- Open apps in certain workspaces
+-- Startup apps
+hl.window_rule({ match = { class = [[^librewolf]] }, workspace = "1",})
+hl.window_rule({ match = { class = [[^vesktop]] }, workspace = "6",})
+hl.window_rule({ match = { class = [[^deadbeef]] }, workspace = "6",})
+hl.window_rule({ match = { class = [[^com.obsproject.Studio]] }, workspace = "6",})
+hl.window_rule({ match = { class = [[^teams-for-linux]] }, workspace = "7",})
+hl.window_rule({ match = { class = [[^org.telegram.desktop]] }, workspace = "8",})
+-- Work apps
+hl.window_rule({ match = { class = [[^codium]] }, workspace = "2",})
+hl.window_rule({ match = { class = [[^gimp]] }, workspace = "2",})
+hl.window_rule({ match = { class = [[^alcom]] }, workspace = "2",})
+hl.window_rule({ match = { class = [[^unity]] }, workspace = "3",})
+--hl.window_rule({ match = { class = [[^codium]] }, workspace = "2",})
+--hl.window_rule({ match = { class = [[^codium]] }, workspace = "2",})
+-- VR specific stuff
+hl.window_rule({ match = { class = [[^VRCX]] }, workspace = "4",})
+hl.window_rule({ match = { class = [[^VRCFaceTracking]] }, workspace = "5",})
+hl.window_rule({ match = { class = [[^Baballonia.Desktop]] }, workspace = "5",})
+hl.window_rule({ match = { class = [[^slimevr]] }, workspace = "5",})
+hl.window_rule({ match = { class = [[^io.github.wivrn.wivrn]] }, workspace = "5",})
+--
+
+-- Ignore maximize requests from all apps. You'll probably like this.
+
+hl.window_rule({
     name  = "suppress-maximize-events",
     match = { class = ".*" },
 
@@ -66,7 +97,7 @@ hl.window_rule({
         float      = true,
         fullscreen = false,
         pin        = false,
-    },
+      },
 
     no_focus = true,
 })
@@ -79,6 +110,34 @@ hl.window_rule({
     float = true,
 })
 
+-- Move games to workspace scratch
+
+hl.window_rule({match = { class = [[osu!]] },                fullscreen = true, workspace = "special:magic"})
+hl.window_rule({match = { class = [[gamescope]] },           fullscreen = true, workspace = "special:magic"})
+hl.window_rule({match = { class = [[^steam_app_\d+$]] },     fullscreen = true, workspace = "special:magic"})
+hl.window_rule({match = { class = [[org.vinegarhq.Sober]] }, fullscreen = true, workspace = "special:magic"})
+
+-- Unity Drag and Drop fixes
+
+hl.window_rule({
+    name = "unity-dnd-fix",
+    match = { class = [[^Unity$]], title = [[^UnityTooltipWindow$]]},
+    no_focus = true
+})
+
+-- Bitwarden specific stuff
+hl.window_rule({
+    match = { class = [[^Bitwarden]] },
+    no_screen_share = false,
+    float = true,
+    size = "960 768" 
+})
+
+
+
+
+-- Xwayland fixes
+
 hl.config({
   xwayland = {
     force_zero_scaling = true
@@ -86,6 +145,7 @@ hl.config({
 })
 
 -- Firefox specific extention floating override (code snippet: https://wiki.hypr.land/configuring/code-snippets/#float-browsers-extension-windows)
+
 hl.on("window.open", function(w)
     if w.class ~= "librewolf" then return end
     if w.initial_title ~= "LibreWolf" then return end

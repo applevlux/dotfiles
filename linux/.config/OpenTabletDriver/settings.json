@@ -1,5 +1,5 @@
 {
-  "Revision": "0.6.6.1",
+  "Revision": "0.6.8",
   "Profiles": [
     {
       "Tablet": "Wacom CTL-672",
@@ -25,7 +25,7 @@
               "Value": 1000.0
             }
           ],
-          "Enable": true
+          "Enable": false
         }
       ],
       "AbsoluteModeSettings": {
@@ -33,7 +33,7 @@
           "Width": 3000.0,
           "Height": 1920.0,
           "X": 1500.0,
-          "Y": 960.0,
+          "Y": 959.9999,
           "Rotation": 0.0
         },
         "Tablet": {
@@ -66,8 +66,11 @@
         "MouseButtons": [],
         "MouseScrollUp": null,
         "MouseScrollDown": null,
+        "WheelBindings": [],
         "DisablePressure": false,
-        "DisableTilt": false
+        "DisableTilt": false,
+        "DisableRotation": false,
+        "EnableDragBindings": false
       }
     }
   ],
